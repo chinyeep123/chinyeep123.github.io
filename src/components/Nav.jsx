@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "../hooks";
 
 const SECTIONS = ["about", "experience", "work", "skills", "contact"];
@@ -6,6 +6,22 @@ const SECTIONS = ["about", "experience", "work", "skills", "contact"];
 export default function Nav({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(SECTIONS);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <header className="nav">
@@ -46,6 +62,7 @@ export default function Nav({ theme, onToggleTheme }) {
           </button>
         </div>
       </div>
+      <div className="nav__progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 }

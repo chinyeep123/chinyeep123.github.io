@@ -85,25 +85,31 @@ function Chip({ active, children, ...props }) {
 }
 
 function ProjectCard({ project, large, style }) {
-  const [broken, setBroken] = useState(false);
+  const [status, setStatus] = useState("loading"); // loading | loaded | error
   const { name, description, note, tags, image, url, category } = project;
   const isRepo = url.includes("github.com");
 
   return (
     <article className={`project card ${large ? "project--large reveal" : ""}`} style={style}>
-      <a href={url} target="_blank" rel="noreferrer" className="project__media" tabIndex={-1}>
-        {broken ? (
-          <div className="project__fallback" aria-hidden="true">
-            <span className="project__fallback-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="project__fallback-name">{name}</span>
-            <span className="project__fallback-url">{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-          </div>
-        ) : (
-          <img src={image} alt="" loading="lazy" onError={() => setBroken(true)} />
+      <a href={url} target="_blank" rel="noreferrer" className="project__media" data-cat={category} tabIndex={-1}>
+        <div className="project__fallback" aria-hidden="true">
+          <span className="project__fallback-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="project__fallback-name">{name}</span>
+          <span className="project__fallback-url">{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+        </div>
+        {status !== "error" && (
+          <img
+            src={image}
+            alt=""
+            loading="lazy"
+            className={status === "loaded" ? "is-loaded" : ""}
+            onLoad={() => setStatus("loaded")}
+            onError={() => setStatus("error")}
+          />
         )}
       </a>
       <div className="project__body">

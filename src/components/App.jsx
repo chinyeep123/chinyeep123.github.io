@@ -15,7 +15,6 @@ export default function App() {
 
   return (
     <>
-      <div className="bg-glow" aria-hidden="true" />
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
@@ -23,16 +22,21 @@ export default function App() {
         <Experience />
         <Work />
         <Skills />
-        <Contact />
+        <div className="band-dark closing-band">
+          <Contact />
+          <footer className="footer container">
+            <p className="footer__brand">
+              PW<span className="accent">.</span>
+            </p>
+            <p>
+              © {new Date().getFullYear()} {profile.name}. All rights reserved.
+            </p>
+            <a href="#top" className="link-arrow">
+              Back to top ↑
+            </a>
+          </footer>
+        </div>
       </main>
-      <footer className="footer container">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
-        <a href="#top" className="link-arrow">
-          Back to top ↑
-        </a>
-      </footer>
     </>
   );
 }

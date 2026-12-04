@@ -17,6 +17,16 @@ export const glance = [
   { label: "Teams", value: "Japan · Indonesia · China · Malaysia" },
 ];
 
+export const industries = [
+  "FMCG",
+  "Government",
+  "Retail & POS",
+  "Human Resources",
+  "Brand campaigns",
+  "Travel",
+  "Insurance",
+];
+
 export const links = [
   { label: "LinkedIn", handle: "patrick-wan", url: "https://www.linkedin.com/in/patrick-wan-149622136/" },
   { label: "GitHub", handle: "chinyeep123", url: "https://github.com/chinyeep123" },
